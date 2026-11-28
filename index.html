@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11121b">
+  <title>FriendVerse — Your private hangout</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">✦</span><span>friend<span class="accent">verse</span></span></div>
+      <div class="profile-mini"><div class="avatar you">Y</div><div><b>Your space</b><small>Just your circle</small></div><span class="online-dot"></span></div>
+      <nav>
+        <button class="nav-btn active" data-page="home">⌂ <span>Home</span></button>
+        <button class="nav-btn" data-page="chat">▤ <span>Messages</span><i class="count">3</i></button>
+        <button class="nav-btn" data-page="snaps">◉ <span>Secret snaps</span></button>
+        <button class="nav-btn" data-page="music">♫ <span>Music room</span></button>
+        <button class="nav-btn" data-page="games">♟ <span>Game zone</span></button>
+        <button class="nav-btn" data-page="quiz">✧ <span>Friend quiz</span></button>
+      </nav>
+      <div class="sidebar-bottom"><div class="tiny-orb"></div><div><b>Your private corner</b><small>Make memories together</small></div></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div><span class="eyebrow">YOUR CREW • YOUR WORLD</span><h1 id="page-title">Good vibes only ✨</h1></div><div class="top-actions"><span class="pill"><span class="online-dot"></span> Demo mode</span><div class="avatar you">Y</div></div></header>
+
+      <section class="page active" id="home">
+        <div class="hero"><div><span class="eyebrow light">WELCOME TO YOUR HANGOUT</span><h2>Life is better<br>with your people.</h2><p>Chat, share secret moments, play games and soundtrack your memories.</p><button class="primary" data-go="chat">Open messages <span>↗</span></button></div><div class="hero-art"><div class="planet p1">✦</div><div class="planet p2">♫</div><div class="hero-circle">FRIENDS<br><b>FOREVER</b><span>♡</span></div><div class="spark s1">✧</div><div class="spark s2">✦</div></div></div>
+        <div class="section-head"><div><span class="eyebrow">YOUR SPACE</span><h2>Jump back in</h2></div><span class="muted">Pick your vibe</span></div>
+        <div class="quick-grid">
+          <button class="quick-card purple" data-go="chat"><span class="q-icon">▤</span><b>Catch up</b><small>Messages & group chats</small><span class="arrow">↗</span></button>
+          <button class="quick-card pink" data-go="snaps"><span class="q-icon">◉</span><b>Secret snaps</b><small>Little moments, limited views</small><span class="arrow">↗</span></button>
+          <button class="quick-card blue" data-go="music"><span class="q-icon">♫</span><b>Music room</b><small>Your crew's soundtrack</small><span class="arrow">↗</span></button>
+          <button class="quick-card orange" data-go="games"><span class="q-icon">♟</span><b>Game zone</b><small>Play for bragging rights</small><span class="arrow">↗</span></button>
+        </div>
+        <div class="section-head"><div><span class="eyebrow">CREW BOARD</span><h2>Little reminders</h2></div></div>
+        <div class="notice-row"><div class="notice-icon">💡</div><div><b>Make it your own</b><p>Add your friends, songs and quiz questions. This starter version saves demo content in this browser.</p></div></div>
+      </section>
+
+      <section class="page" id="chat">
+        <div class="chat-layout panel">
+          <div class="chat-list"><div class="panel-title"><h2>Messages</h2><button class="icon-btn" id="newChat">＋</button></div><div class="search"><span>⌕</span><input id="chatSearch" placeholder="Search friends"></div>
+            <button class="friend-row selected" data-friend="Aarav"><div class="avatar a1">A</div><div><b>Aarav</b><small>Bro, game tonight?</small></div><span class="online-dot"></span></button>
+            <button class="friend-row" data-friend="Misha"><div class="avatar a2">M</div><div><b>Misha</b><small>😂 That was hilarious</small></div></button>
+            <button class="friend-row" data-friend="Kabir"><div class="avatar a3">K</div><div><b>Kabir</b><small>Sent a photo</small></div></button>
+            <button class="friend-row" data-friend="Squad group"><div class="avatar group">✦</div><div><b>Squad group</b><small>4 members · Group chat</small></div></button>
+          </div>
+          <div class="conversation"><div class="conversation-head"><div class="avatar a1" id="chatAvatar">A</div><div><b id="chatName">Aarav</b><small><span class="online-dot"></span> Active recently</small></div><button class="icon-btn right">•••</button></div>
+            <div class="messages" id="messages"><div class="day-label">TODAY</div><div class="bubble received">Bro, game tonight? 🎮<small>8:42 PM</small></div><div class="bubble sent">Always ready 😂<small>8:43 PM</small></div><div class="bubble received">Let's beat your high score this time.<small>8:44 PM</small></div></div>
+            <form class="composer" id="chatForm"><button type="button" class="icon-btn" id="emojiBtn">☺</button><input id="chatInput" placeholder="Message your friend..." autocomplete="off"><button class="send-btn">➤</button></form>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="snaps">
+        <div class="section-head"><div><span class="eyebrow">OPEN ONCE, REMEMBER FOREVER</span><h2>Secret snaps 📸</h2><p class="muted">Add a photo with a frame. Each snap can be opened twice in this demo.</p></div></div>
+        <div class="snap-create panel"><div class="upload-frame"><div class="frame-preview" id="framePreview"><span>✦</span><b>YOUR MOMENT</b><small>best memories live here</small></div></div><div class="upload-controls"><label class="field-label">Choose a photo<input type="file" id="photoInput" accept="image/*"></label><label class="field-label">Caption<input id="snapCaption" placeholder="A little memory..."></label><button class="primary" id="addSnap">Add to secret snaps</button><small class="muted">Demo only: photos stay in this browser. Not secure or synced.</small></div></div>
+        <div class="section-head"><h2>Your snaps</h2><span class="muted" id="snapCount">0 moments</span></div><div class="snap-grid" id="snapGrid"><div class="empty-state">No snaps yet. Add your first memory above ✨</div></div>
+      </section>
+
+      <section class="page" id="music">
+        <div class="music-hero"><div><span class="eyebrow light">THE CREW SOUNDTRACK</span><h2>One playlist.<br>Many memories. ♫</h2><p>Add a song link from a music service or an audio file you own.</p></div><div class="vinyl">♫</div></div>
+        <div class="panel add-song"><div><h2>Add your favourite</h2><p class="muted">Paste a Spotify / YouTube / SoundCloud link, or choose an audio file.</p></div><input id="songTitle" placeholder="Song title"><input id="songLink" placeholder="Paste song link (optional)"><input type="file" id="audioFile" accept="audio/*"><button class="primary" id="addSong">＋ Add song</button></div>
+        <div class="section-head"><h2>Our playlist</h2><span class="muted" id="songCount">0 tracks</span></div><div class="playlist panel" id="playlist"><div class="empty-state">Your crew's soundtrack starts here 🎧</div></div>
+      </section>
+
+      <section class="page" id="games">
+        <div class="section-head"><div><span class="eyebrow">LET THE GAMES BEGIN</span><h2>Game zone 🎮</h2><p class="muted">Quick games for your crew. More multiplayer modes can be connected with a server.</p></div></div>
+        <div class="game-cards">
+          <button class="game-card runner" data-game="runner"><span>🏃</span><b>Neon Runner</b><small>Jump over obstacles · beat your score</small><em>PLAY ↗</em></button>
+          <button class="game-card fruit" data-game="fruit"><span>🍉</span><b>Fruit Slice</b><small>Tap fruits before they disappear</small><em>PLAY ↗</em></button>
+          <button class="game-card hide" data-game="hide"><span>🕵️</span><b>Hide & Seek</b><small>Find the hidden little ghost</small><em>PLAY ↗</em></button>
+          <button class="game-card dots" data-game="dots"><span>🔵</span><b>Dots & Boxes</b><small>Take turns, complete more boxes</small><em>PLAY ↗</em></button>
+        </div>
+        <div class="game-stage panel" id="gameStage"><div class="empty-state"><span class="big-emoji">🕹️</span><b>Choose a game to start</b><small>Your scores will show here.</small></div></div>
+      </section>
+
+      <section class="page" id="quiz">
+        <div class="section-head"><div><span class="eyebrow">HOW WELL DO YOU KNOW THE CREW?</span><h2>Friend quiz ✧</h2><p class="muted">Make funny, personal questions — no school questions allowed!</p></div></div>
+        <div class="quiz-layout"><div class="panel quiz-builder"><h2>Create a question</h2><input id="questionText" placeholder="Who is most likely to sleep all day?"><input id="optionA" placeholder="Option A"><input id="optionB" placeholder="Option B"><input id="optionC" placeholder="Option C (optional)"><input id="optionD" placeholder="Option D (optional)"><select id="correctOption"><option value="0">Correct answer: A</option><option value="1">Correct answer: B</option><option value="2">Correct answer: C</option><option value="3">Correct answer: D</option></select><button class="primary" id="saveQuestion">＋ Add to quiz</button></div><div class="panel quiz-play"><div class="panel-title"><h2>Squad challenge</h2><span class="pill">Custom quiz</span></div><div id="quizArea"><div class="empty-state">Add your own questions to start the challenge ✨</div></div></div></div>
+      </section>
+      <footer>FRIENDVERSE <span>•</span> Made for your circle <span>•</span> Prototype</footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+  <script src="config.js"></script>
+  <script type="module" src="auth.js"></script>
+</body>
+</html>
